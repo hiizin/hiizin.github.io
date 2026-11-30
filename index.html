@@ -82,14 +82,15 @@
 <svg id="hrad" viewBox="-135 -125 270 255" aria-label="능력치"><defs><linearGradient id="rgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19d2ff"/><stop offset="1" stop-color="#ff2fb9"/></linearGradient></defs><g id="rgrid"></g><polygon id="rpoly" fill="url(#rgd)" fill-opacity=".78" stroke="#ff2fb9" stroke-width="2.5" stroke-linejoin="round"/><g id="rdots"></g><g id="rlab"></g></svg>
 <div id="toast" role="status" aria-live="polite"></div>
 <nav id="hmenu" aria-label="스케줄">
+<button data-action="act" data-arg="dance"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 15.5V8.2c0-.6.5-1.1 1.1-1.1h1.6c.5 0 .9.3 1 .8l.5 1.7c.3.9 1.1 1.5 2 1.5h1.2l2.6 1.4c.9.5 1.9.7 2.9.7h2.2c2 0 3.4 1.3 3.4 3.3"/><path d="M2.5 15.5h19.5v1.4c0 .9-.7 1.6-1.6 1.6H4.1c-.9 0-1.6-.7-1.6-1.6z"/><path d="M10.5 11.5l1.2-1.9M13.3 13l1.2-1.9"/></svg></span><span class="tx"><b>댄스 트레이닝</b><small>DANCE TRAINING</small></span><em class="tag">DANCE ↑</em></button>
 <button data-action="act" data-arg="vocal"><span class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></span><span class="tx"><b>보컬 트레이닝</b><small>VOCAL TRAINING</small></span><em class="tag">VOCAL ↑</em></button>
-<button data-action="act" data-arg="dance"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M12 10l-5-3M12 10l5 3M12 14l-4 6M12 14l4 6"/></svg></span><span class="tx"><b>댄스 트레이닝</b><small>DANCE TRAINING</small></span><em class="tag">DANCE ↑</em></button>
 <button data-action="act" data-arg="compose"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="tx"><b>작곡 트레이닝</b><small>COMPOSE TRAINING</small></span><em class="tag">CHARM ↑</em></button>
 <button data-action="openParts"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 4L3 7l2.5 4L8 9.5V20h8V9.5l2.5 1.5L21 7l-5-3a4 4 0 01-8 0z"/></svg></span><span class="tx"><b>파츠 변경</b><small>PARTS CHANGE</small></span></button>
 </nav>
 </section>
 <section class="scr" id="songsel" aria-label="곡 선택">
 <button class="btn btn--secondary btn--sm" id="sgBack" data-action="hub">◀ BACK</button>
+<nav class="room-nav" id="sgRooms" aria-label="다른 트레이닝 룸"><button class="btn btn--glass btn--sm room-btn" data-action="room" data-arg="dance" title="댄스 트레이닝으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5V8.2c0-.6.5-1.1 1.1-1.1h1.6c.5 0 .9.3 1 .8l.5 1.7c.3.9 1.1 1.5 2 1.5h1.2l2.6 1.4c.9.5 1.9.7 2.9.7h2.2c2 0 3.4 1.3 3.4 3.3"/><path d="M2.5 15.5h19.5v1.4c0 .9-.7 1.6-1.6 1.6H4.1c-.9 0-1.6-.7-1.6-1.6z"/><path d="M10.5 11.5l1.2-1.9M13.3 13l1.2-1.9"/></svg>DANCE</button><button class="btn btn--glass btn--sm room-btn" data-action="room" data-arg="vocal" title="보컬 트레이닝으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>VOCAL</button><button class="btn btn--glass btn--sm room-btn" data-action="room" data-arg="compose" title="작곡 트레이닝으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>COMPOSE</button></nav>
 <div id="sgL">
 <div id="disc"><i id="dGroove"></i><i id="dSheen"></i><i id="dTicks"></i><i id="dNotch"></i></div>
 <div id="sgCards"></div><div id="sgSel"></div>
@@ -112,6 +113,29 @@
 <div class="hud-chip" id="vh"></div>
 <div class="stage-frame"><canvas id="vc" width="1280" height="640"></canvas></div>
 </section>
+<section class="scr" id="lres" aria-label="트레이닝 결과">
+<div class="lr-word" aria-hidden="true">RESULT</div>
+<header class="lr-top">
+<div class="lr-jk" id="lrJk"></div>
+<div class="lr-meta"><h2 id="lrTitle"></h2><b id="lrDif"></b></div>
+<div class="lr-bar"><div class="lr-trk"><i id="lrFill"></i></div><div id="lrPins"></div></div>
+<div class="lr-rank" id="lrRank"><b>D</b><small>SCORE RANK</small></div>
+</header>
+<div class="lr-main">
+<div class="lr-sc">
+<em class="lr-new" id="lrNew">✦ NEW RECORD! ✦</em>
+<div class="lr-row"><span>스코어</span><strong id="lrScore"></strong></div>
+<div class="lr-row lr-hi"><span>하이 스코어</span><strong id="lrHi"></strong></div>
+</div>
+<div class="lr-jd">
+<ul id="lrJ"></ul>
+<div class="lr-combo"><span>COMBO</span><strong id="lrCombo"></strong></div>
+</div>
+<div class="lr-gain" id="lrGain"></div>
+</div>
+<canvas id="lrCv" width="1092" height="1163" aria-hidden="true"></canvas>
+<button class="btn btn--primary lr-next" id="lrNext">다음 ▶</button>
+</section>
 <section class="scr" id="res" aria-label="결과">
 <div class="res-card"><h2 id="rt"></h2><div id="rb"></div><div class="res-actions" id="rbt"></div></div>
 </section>
@@ -130,23 +154,22 @@
 </div>
 <p class="sv-rule" id="svRule"></p>
 <div class="sv-actions" id="svActions"></div>
+<div id="svIntro" aria-hidden="true">
+<canvas id="svIntroCv"></canvas>
+<i class="si-bar t"></i><i class="si-bar b"></i>
+<p class="si-cap"><small id="siStage">STAGE 1</small><b>CHALLENGE</b></p>
+</div>
 </section>
 <section class="scr" id="compose" aria-label="작곡 트레이닝">
 <div id="cTop">
-<button class="btn btn--secondary btn--sm" data-action="composeExit">◀ BACK</button>
-<div id="cTitle"><small>COMPOSE TRAINING</small><b>작곡 트레이닝</b></div>
-<div id="cCtl">
-<span>OCTAVE</span><div id="cOct" class="seg"><button data-o="4" class="on">4</button><button data-o="5">5</button></div>
-<span>VOWEL</span><div id="cVow" class="seg"><button data-v="a" class="on">아</button><button data-v="i">이</button><button data-v="u">우</button><button data-v="e">에</button><button data-v="o">오</button></div>
-<button class="btn btn--glass btn--sm" id="cReset">RESET</button>
-</div>
+<div class="room-row"><button class="btn btn--secondary btn--sm" data-action="composeExit">◀ BACK</button><nav class="room-nav" aria-label="다른 트레이닝 룸"><button class="btn btn--glass btn--sm room-btn" data-action="room" data-arg="dance" title="댄스 트레이닝으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15.5V8.2c0-.6.5-1.1 1.1-1.1h1.6c.5 0 .9.3 1 .8l.5 1.7c.3.9 1.1 1.5 2 1.5h1.2l2.6 1.4c.9.5 1.9.7 2.9.7h2.2c2 0 3.4 1.3 3.4 3.3"/><path d="M2.5 15.5h19.5v1.4c0 .9-.7 1.6-1.6 1.6H4.1c-.9 0-1.6-.7-1.6-1.6z"/><path d="M10.5 11.5l1.2-1.9M13.3 13l1.2-1.9"/></svg>DANCE</button><button class="btn btn--glass btn--sm room-btn" data-action="room" data-arg="vocal" title="보컬 트레이닝으로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>VOCAL</button></nav></div>
 </div>
 <div id="cGuide"></div>
 <div id="cCam" class="stage-frame"><canvas id="cc" width="960" height="720"></canvas><div id="cSt"><span id="cStT">준비 중…</span><button class="btn btn--secondary btn--sm" id="cRetry" style="display:none">카메라 켜기</button></div></div>
 <div id="cBot">
+<button id="cRec" title="20초 동안 연주를 녹음해요"><span class="dot"></span><span id="cRecT">REC · 20초 녹음</span><i id="cRecBar"></i></button>
 <div id="cSlots"><div class="cs" id="cs0"><div><small>HAND 1</small><em>—</em></div><b>—</b></div><div class="cs" id="cs1"><div><small>HAND 2</small><em>—</em></div><b>—</b></div></div>
 <div id="cHist"></div>
-<button id="cRec" title="20초 동안 연주를 녹음해요"><span class="dot"></span><span id="cRecT">REC · 20초 녹음</span><i id="cRecBar"></i></button>
 </div>
 </section>
 <section class="scr" id="talk" aria-label="아이돌과 대화">
@@ -155,7 +178,7 @@
 <div class="tk-st"><small>LEARNING</small><span>학습 능력</span><b id="tkL">0</b></div>
 <div class="tk-st tk-st--u"><small>UNDERSTANDING</small><span>이해도</span><b id="tkU">0</b><i class="tk-ub"><b id="tkUb"></b></i><em id="tkUl"></em></div>
 </div>
-<canvas id="tkCv" width="700" height="910" aria-label="EN"></canvas>
+<canvas id="tkCv" width="1092" height="910" aria-label="EN"></canvas>
 <div id="tkGains" aria-live="polite"></div>
 <div id="tkChoices" role="group" aria-label="답변 선택"></div>
 <div id="tkBox" data-action="talkNext">
@@ -210,7 +233,7 @@
 <div id="cmName" style="display:none"><h3>곡 제목</h3><input id="cmIn" type="text" maxlength="24" placeholder="곡 제목을 입력하세요" autocomplete="off"><small id="cmErr"></small><div class="row"><button class="btn btn--primary" id="cmOk">확인</button><button class="btn btn--glass" id="cmBack">취소</button></div></div>
 </div></div>
 <button id="gpBtn" class="no-ripple" aria-label="일시정지" title="일시정지 (Esc)"><i></i><i></i></button>
-<div id="gpOv"><div class="gpP"><small>PAUSE</small><b id="gpT"></b><span id="gpS"></span><div class="gpR"><button class="btn btn--secondary" id="gpExit">나가기</button><button class="btn btn--primary" id="gpRetry">이어하기<em>멈춘 곳에서 다시 시작</em></button></div></div></div>
+<div id="gpOv"><div class="gpP" role="dialog" aria-modal="true" aria-labelledby="gpMsg"><p id="gpMsg">트레이닝을 일시 정지 했습니다.<br>트레이닝으로 돌아가시겠습니까?</p><div class="gpR"><button class="btn btn--secondary" id="gpExit">그만하기</button><button class="btn btn--secondary" id="gpRestart">재시도</button><button class="btn btn--primary" id="gpRetry">트레이닝으로 돌아가기</button></div></div></div>
 <div id="gpCd"><b>3</b><small>멈춘 곳에서 다시 시작합니다</small></div>
 <div id="judgeFx" aria-hidden="true"></div>
 <div id="fxLayer" aria-hidden="true"></div>
